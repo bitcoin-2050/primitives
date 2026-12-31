@@ -1,0 +1,82 @@
+[package]
+name = "bitcoin2050-primitives-fuzz"
+version = "0.0.0"
+description = "Fuzz targets of bitcoin2050-primitives: `cargo +nightly fuzz run <target>`."
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+# libFuzzer driver used by cargo-fuzz.
+libfuzzer-sys = "0.4"
+bitcoin2050-primitives = { path = ".." }
+# Reference decoder for the differential target.
+bitcoin = "0.32"
+# Third SHA-256 for the `sha256_backends` differential target.
+sha2 = "0.11"
+
+# Own workspace: fuzzing builds with nightly and sanitizers, apart from the main workspace.
+[workspace]
+members = ["."]
+
+# The lints of the crate, copied: this workspace cannot inherit them.
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+unused_must_use = "deny"
+unused_qualifications = "warn"
+unreachable_pub = "warn"
+# The Kani model checker compiles the proofs of `src/proofs.rs` with `cfg(kani)`.
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(kani)", "cfg(long_proofs)"] }
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+# Errors are never swallowed and external data never panics the process.
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+let_underscore_must_use = "deny"
+indexing_slicing = "warn"
+# No unfinished or debug code is merged.
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+min_ident_chars = "warn"
+# A new variant shows every match that must decide what to do with it.
+wildcard_enum_match_arm = "warn"
+too_many_lines = "warn"
+cognitive_complexity = "warn"
+nonminimal_bool = "warn"
+allow_attributes_without_reason = "warn"
+shadow_unrelated = "warn"
+
+[[bin]]
+name = "decode_transaction"
+path = "fuzz_targets/decode_transaction.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "decode_block"
+path = "fuzz_targets/decode_block.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "sha256_backends"
+path = "fuzz_targets/sha256_backends.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "decode_address"
+path = "fuzz_targets/decode_address.rs"
+test = false
+doc = false
+bench = false

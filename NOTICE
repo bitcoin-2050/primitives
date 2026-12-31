@@ -1,0 +1,6 @@
+bitcoin2050-primitives
+Copyright 2026 Mounir R'Quiba
+
+Three files of tests/data, those of tests/data/reference and the values of tests/values_of_other_nodes.rs
+come from Bitcoin Core (commit f0de87f, version 32.1), Copyright (c) 2009-2026 The Bitcoin Core developers,
+under the MIT license. They are read by the tests and are no part of the library. See tests/data/README.md.

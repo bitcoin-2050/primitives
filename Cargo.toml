@@ -1,0 +1,83 @@
+[package]
+name = "bitcoin2050-primitives"
+version = "1.0.0"
+description = "Decodes and encodes Bitcoin blocks, transactions and addresses."
+authors = ["Mounir R'Quiba"]
+edition = "2024"
+rust-version = "1.89"
+license = "Apache-2.0"
+homepage = "https://bitcoin2050.org"
+repository = "https://github.com/bitcoin-2050/primitives"
+readme = "README.md"
+keywords = ["bitcoin", "transaction", "block", "sha256", "decoder"]
+categories = ["cryptography::cryptocurrencies", "encoding", "parser-implementations"]
+include = ["/src/**", "/README.md", "/CHANGELOG.md", "/LICENSE", "/NOTICE"]
+
+[features]
+default = ["std"]
+# Asks the processor for its instructions of SHA-256 while the program runs. Without it, `alloc` is enough, and those that the compiler is told of are
+# used.
+std = []
+
+# None: nothing else to trust under the decoder.
+[dependencies]
+
+[dev-dependencies]
+# The reference of the differential tests, never linked into the library.
+bitcoin = "0.32"
+# Two other SHA-256, compared with ours byte for byte, and in speed.
+sha2 = "0.11"
+ring = "0.17"
+# Reads the test vectors.
+serde_json = "1"
+# Generated transactions, for the round trip and the invariants.
+proptest = "1"
+# Counts what decoding a hostile input allocates, without `unsafe` code in the tests.
+dhat = "0.3"
+
+[[bench]]
+name = "comparison"
+harness = false
+
+[[bench]]
+name = "many_messages"
+harness = false
+
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+unused_must_use = "deny"
+unused_qualifications = "warn"
+unreachable_pub = "warn"
+# The Kani model checker compiles the proofs of `src/proofs.rs` with `cfg(kani)`, and the longest with `cfg(long_proofs)`.
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(kani)", "cfg(long_proofs)"] }
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+# Errors are never swallowed, and external data never panics the process.
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+let_underscore_must_use = "deny"
+indexing_slicing = "warn"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+min_ident_chars = "warn"
+# A new variant shows every match that must decide what to do with it.
+wildcard_enum_match_arm = "warn"
+too_many_lines = "warn"
+cognitive_complexity = "warn"
+nonminimal_bool = "warn"
+allow_attributes_without_reason = "warn"
+shadow_unrelated = "warn"
+
+[profile.bench]
+lto = "fat"
+codegen-units = 1
+
+# The fuzz targets are a workspace of their own: they build with nightly and sanitizers. So is the comparison: nobody
+# needs the other crates to use this one or to test it.
+[workspace]
+members = ["."]
+exclude = ["fuzz", "comparison"]
