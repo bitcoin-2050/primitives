@@ -1,5 +1,7 @@
 # bitcoin2050-primitives
 
+[![tests](https://github.com/bitcoin-2050/primitives/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/bitcoin-2050/primitives/actions/workflows/tests.yml) [![crates.io](https://img.shields.io/crates/v/bitcoin2050-primitives)](https://crates.io/crates/bitcoin2050-primitives) [![docs.rs](https://img.shields.io/docsrs/bitcoin2050-primitives)](https://docs.rs/bitcoin2050-primitives) [![license](https://img.shields.io/badge/license-Apache--2.0-blue)](https://github.com/bitcoin-2050/primitives/blob/main/LICENSE)
+
 ![bitcoin2050-primitives turns the raw bytes of Bitcoin into transactions, amounts and addresses that a Rust program reads, and back into the same bytes.](https://bitcoin2050.org/pictures/primitives/cover.svg)
 
 Bitcoin moves around as raw bytes: a block from a peer, a transaction from a wallet, a file on disk. This crate turns those bytes into Rust types you can read, and back into the same bytes.
